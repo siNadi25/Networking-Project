@@ -1,0 +1,64 @@
+#Top side
+
+en
+conf t
+int fa0/0
+ip address 192.168.1.1 255.255.255.0
+no shut
+exit
+int fa1/0
+ip address 10.0.0.1 255.255.255.252
+no shut
+exit
+ip route 192.168.2.0 255.255.255.0 10.0.0.2
+ip route 192.168.3.0 255.255.255.0 10.0.0.2
+
+#Middle
+
+en
+conf t
+int fa0/0
+ip address 10.0.0.2 255.255.255.252
+no shut
+exit
+int fa1/0
+ip address 10.0.0.5 255.255.255.252
+no shut
+exit
+int fa6/0
+ip address 10.0.0.9 255.255.255.252
+no shut
+exit
+ip route 192.168.1.0 255.255.255.0 10.0.0.1
+ip route 192.168.2.0 255.255.255.0 10.0.0.6
+ip route 192.168.3.0 255.255.255.0 10.0.0.10
+
+#left
+
+en
+conf t
+int fa0/0
+ip address 192.168.2.1 255.255.255.0
+no shut
+exit
+int fa1/0
+ip address 10.0.0.6 255.255.255.252
+no shut
+exit
+ip route 192.168.1.0 255.255.255.0 10.0.0.5
+ip route 192.168.3.0 255.255.255.0 10.0.0.5
+
+#Right
+
+en
+conf t
+int fa0/0
+ip address 192.168.3.1 255.255.255.0
+no shut
+exit
+int fa1/0
+ip address 10.0.0.10 255.255.255.252
+no shut
+exit
+ip route 192.168.1.0 255.255.255.0 10.0.0.9
+ip route 192.168.2.0 255.255.255.0 10.0.0.9
